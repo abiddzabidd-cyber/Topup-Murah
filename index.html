@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIGHTBIDZ STORE Ultimate</title>
+<style>
+/* RESET & BODY */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+body{background:linear-gradient(135deg,#0f172a,#020617);color:#fff;overflow-x:hidden;}
+a{text-decoration:none;color:#fff;}
+header{position:sticky;top:0;background:#020617;padding:20px;text-align:center;font-size:28px;font-weight:bold;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.5);}
+section{padding:50px 20px;max-width:1000px;margin:0 auto;position:relative;scroll-margin-top:80px;}
+
+/* VIDEO BANNER */
+#banner{position:relative;overflow:hidden;border-radius:12px;margin:20px 0;}
+#banner video{width:100%;height:auto;display:block;object-fit:cover;}
+#banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.5),transparent);}
+
+/* PARTICLE GLOW */
+.particle{position:absolute;width:6px;height:6px;background:rgba(255,255,255,0.8);border-radius:50%;animation:float 6s linear infinite;}
+@keyframes float{0%{transform:translateY(0) translateX(0);}50%{transform:translateY(-200px) translateX(100px);}100%{transform:translateY(0) translateX(0);}}
+
+/* GAME SELECTOR */
+.game-list{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-bottom:40px;}
+.game-btn{padding:12px 20px;border-radius:10px;border:2px solid #334155;cursor:pointer;display:flex;align-items:center;gap:8px;transition:0.3s;background:#0f172a;}
+.game-btn img{width:32px;height:32px;border-radius:4px;}
+.game-btn.active{background:#2563eb;border-color:#2563eb;transform:scale(1.05);}
+.game-btn:hover{transform:scale(1.05);border-color:#22c55e;}
+
+/* PRODUCTS */
+.game-section{display:none;}
+.game-section.active{display:block;}
+.product{padding:12px;margin-top:10px;border-radius:10px;border:2px solid #334155;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:0.3s;gap:10px;}
+.product img{width:28px;height:28px;border-radius:4px;}
+.product.active{background:#1e293b;border-color:#22c55e;}
+.product:hover{background:#334155;}
+
+/* INPUT & BUTTONS */
+input{width:100%;margin-top:10px;padding:12px;border-radius:8px;border:none;}
+button.action{width:100%;margin-top:15px;padding:12px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;cursor:pointer;transition:0.3s;}
+button.action:hover{background:#22c55e;}
+#payPanel{position:fixed;bottom:-100%;left:50%;transform:translateX(-50%);width:90%;max-width:420px;background:#020617;padding:20px;border-radius:16px 16px 0 0;transition:.4s;z-index:200;}
+#payPanel.active{bottom:0;}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s;z-index:150;}
+#overlay.active{opacity:1;pointer-events:auto;}
+.pay-item{padding:12px;background:#1e293b;border-radius:10px;margin-top:10px;cursor:pointer;transition:0.3s;}
+.pay-item.active{background:#2563eb;}
+.back-btn{background:#334155;}
+#copyCode{margin-top:10px;padding:8px;border:none;border-radius:6px;background:#22c55e;color:#fff;cursor:pointer;width:100%;}
+
+/* ADMIN */
+#admin{display:none;max-width:900px;margin:20px auto;background:#020617;border-radius:14px;padding:20px;}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+th,td{border:1px solid #334155;padding:8px;font-size:12px;}
+th{background:#1e293b;}
+.status{cursor:pointer;}
+.done{color:#22c55e;}
+.pending{color:#facc15;}
+.small{font-size:12px;opacity:.7;}
+
+/* FOOTER */
+footer{margin-top:50px;text-align:center;padding:20px;color:#aaa;font-size:14px;}
+</style>
+</head>
+<body>
+
+<header>HIGHTBIDZ STORE Ultimate</header>
+
+<!-- VIDEO BANNER -->
+<div id="banner">
+  <video autoplay muted loop>
+    <source src="gaming.mp4" type="video/mp4">
+    Browser tidak mendukung HTML5 video.
+  </video>
+  <!-- PARTICLES -->
+  
+</div>
+
+<section id="shop">
+<div class="game-list">
+  <div class="game-btn" onclick="showGame('ff',this)"><img src="ff.jpg"> Free Fire</div>
+  <div class="game-btn" onclick="showGame('ml',this)"><img src="ml.jpg"> Mobile Legends</div>
+  <div class="game-btn" onclick="showGame('rb',this)"><img src="roblox.jpg"> Roblox</div>
+</div>
+
+<!-- GAME SECTIONS -->
+<div class="game-section" id="ff">
+<h3>Free Fire</h3>
+<input id="ff_email" placeholder="Email Anda">
+<input id="ff_id" placeholder="Player ID">
+<input id="ff_server" placeholder="Server (optional)">
+<div id="ff_products"></div>
+<button class="action" onclick="openPay()">Metode Bayar</button>
+</div>
+
+<div class="game-section" id="ml">
+<h3>Mobile Legends</h3>
+<input id="ml_email" placeholder="Email Anda">
+<input id="ml_id" placeholder="User ID">
+<input id="ml_server" placeholder="Server">
+<div id="ml_products"></div>
+<button class="action" onclick="openPay()">Metode Bayar</button>
+</div>
+
+<div class="game-section" id="rb">
+<h3>Roblox</h3>
+<input id="rb_email" placeholder="Email Anda">
+<input id="rb_user" placeholder="Username Roblox">
+<div id="rb_products"></div>
+<button class="action" onclick="openPay()">Metode Bayar</button>
+</div>
+</section>
+<!-- TUTORIAL ORDER -->
+<section id="tutorial">
+  <h2 style="text-align:center;margin-bottom:20px;">Cara Order</h2>
+  <div style="display:flex;flex-direction:column;gap:15px;max-width:600px;margin:0 auto;">
+    <div style="background:rgba(0,0,0,0.5);padding:15px;border-radius:10px;transition:0.3s;">
+      <strong>1. Pilih Game</strong>
+      <p>Pilih game yang ingin kamu beli item-nya, misal Free Fire, Mobile Legends, atau Roblox.</p>
+    </div>
+    <div style="background:rgba(0,0,0,0.5);padding:15px;border-radius:10px;transition:0.3s;">
+      <strong>2. Pilih Produk</strong>
+      <p>Klik produk yang kamu inginkan, misal 70 Diamond Free Fire atau 80 Robux Roblox.</p>
+    </div>
+    <div style="background:rgba(0,0,0,0.5);padding:15px;border-radius:10px;transition:0.3s;">
+      <strong>3. Isi Data</strong>
+      <p>Isi Email dan ID/Username, serta Server jika perlu. Untuk Free Fire server optional.</p>
+    </div>
+    <div style="background:rgba(0,0,0,0.5);padding:15px;border-radius:10px;transition:0.3s;">
+      <strong>4. Pilih Metode Bayar</strong>
+      <p>Klik tombol "Metode Bayar" lalu pilih Dana, OVO, atau Gopay.</p>
+    </div>
+    <div style="background:rgba(0,0,0,0.5);padding:15px;border-radius:10px;transition:0.3s;">
+      <strong>5. Konfirmasi & Order</strong>
+      <p>Setelah klik "Bayar Sekarang", kode order akan muncul dan otomatis bisa dikirim ke WA admin.</p>
+    </div>
+  </div>
+</section>
+<!-- BAGIAN INI TARUH DI BAWAH TUTORIAL -->
+<section id="other-sites" style="margin-top:40px;text-align:center;">
+  <h2> Website Lain Saya </h2>
+  <button onclick="window.open('https://website-custom-nine.vercel.app/','_blank')" 
+          style="padding:12px 20px;margin-top:10px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;cursor:pointer;transition:0.3s;">
+    Web Jasa Custom Template
+  </button>
+</section>
+<script>
+// Animasi pelan saat scroll muncul
+const steps = document.querySelectorAll("#tutorial div");
+window.addEventListener("scroll", () => {
+  steps.forEach(step => {
+    const rect = step.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 50){
+      step.style.transform = "translateY(0)";
+      step.style.opacity = 1;
+    }
+  });
+});
+steps.forEach(step => {
+  step.style.transform = "translateY(20px)";
+  step.style.opacity = 0;
+  step.style.transition = "0.6s ease-out";
+});
+</script>
+<!-- ADMIN -->
+<div id="admin">
+<h3> ADMIN DASHBOARD</h3>
+<button class="action" onclick="exportCSV()">Export CSV</button>
+<table>
+<thead>
+<tr><th>Waktu</th><th>Kode</th><th>Game</th><th>Produk</th><th>ID</th><th>Email</th><th>Bayar</th><th>Status</th></tr>
+</thead>
+<tbody id="orderTable"></tbody>
+</table>
+</div>
+
+<div id="overlay"></div>
+
+<div id="payPanel">
+<h3>Metode Pembayaran</h3>
+<div class="pay-item" onclick="pickPay(this,'Dana')">Dana</div>
+<div class="pay-item" onclick="pickPay(this,'OVO')">OVO</div>
+<div class="pay-item" onclick="pickPay(this,'Gopay')">Gopay</div>
+<button class="action" onclick="checkout()">Bayar Sekarang</button>
+<button id="copyCode">Copy Kode Order</button>
+<button class="action back-btn" onclick="closePay()"> Back</button>
+</div>
+
+<footer>� 2026 HIGHTBIDZ STORE - Ultimate Overkill Version</footer>
+
+<script>
+// ADMIN WA
+const adminWA="6282381928930";
+
+/* PRODUK */
+const PRODUCTS={
+ ff:[["70 Diamond","diamond.png",10000],["140 Diamond","diamond.png",19000],["355 Diamond","diamond.png",47000],["720 Diamond","diamond.png",92000]],
+ ml:[["86 Diamond","kuntul.png",20000],["172 Diamond","kuntul.png",38000],["514 Diamond","kuntul.png",108000]],
+ rb:[["80 Robux","robux.jpg",15000],["160 Robux","robux.jpg",29000],["400 Robux","robux.jpg",70000]]
+};
+
+let order={game:"",product:"",price:"",pay:"",id:"",server:"",code:"",email:""};
+
+function generateOrderCode(game){
+  const rand=Math.floor(100000+Math.random()*900000);
+  const time=Date.now().toString().slice(-4);
+  return `HBZ-${game.toUpperCase()}-${rand}${time}`;
+}
+
+function render(){
+  for(let k in PRODUCTS){
+    PRODUCTS[k].forEach(p=>{
+      document.getElementById(k+"_products").innerHTML+=
+      `<div class="product" onclick="pickProduct(this,'${k}','${p[0]}','${p[2]}','${p[1]}')">
+      <img src="${p[1]}">${p[0]} <b>Rp${p[2]}</b></div>`;
+    });
+  }
+}
+render();
+
+function showGame(id,el){
+  document.querySelectorAll('.game-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.game-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  closePay();
+}
+
+function pickProduct(el,g,p,pr,img){
+  order.game=g;order.product=p;order.price=pr;
+  el.parentElement.querySelectorAll('.product').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function openPay(){
+  if(!order.product) return alert("Pilih produk dulu");
+  payPanel.classList.add('active');overlay.classList.add('active');
+}
+
+function pickPay(el,m){
+  order.pay=m;
+  document.querySelectorAll('.pay-item').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function checkout(){
+  if(!order.pay) return alert("Pilih metode bayar");
+
+  if(order.game==="ff"){order.id=ff_id.value; order.email=ff_email.value; order.server=ff_server.value || "";}
+  if(order.game==="ml"){order.id=ml_id.value; order.email=ml_email.value; order.server=ml_server.value;}
+  if(order.game==="rb"){order.id=rb_user.value; order.email=rb_email.value;}
+
+  if(!order.id || !order.email) return alert("ID/Email kosong");
+
+  order.code=generateOrderCode(order.game);
+  saveOrder();
+
+  alert("Order dibuat!\nKode Order:\n"+order.code);
+
+  let msg=`HIGHTBIDZ STORE%0AKode Order: ${order.code}%0AGame: ${order.game}%0AProduk: ${order.product}%0AHarga: Rp${order.price}%0AID: ${order.id}%0AEmail: ${order.email}%0A${order.server?`Server: ${order.server}%0A`:``}Bayar: ${order.pay}`;
+  window.open(`https://wa.me/${adminWA}?text=${msg}`,"_blank");
+
+  document.getElementById("copyCode").onclick = ()=>{navigator.clipboard.writeText(order.code); alert("Kode Order disalin!");}
+
+  closePay();
+}
+
+function saveOrder(){
+  let data=JSON.parse(localStorage.getItem("orders")||"[]");
+  data.push({...order,time:new Date().toLocaleString(),status:"Pending"});
+  localStorage.setItem("orders",JSON.stringify(data));
+}
+
+function loadAdmin(){
+  let data=JSON.parse(localStorage.getItem("orders")||"[]");
+  orderTable.innerHTML="";
+  data.forEach((o,i)=>{
+    orderTable.innerHTML+=`<tr>
+      <td>${o.time}</td><td>${o.code}</td><td>${o.game}</td><td>${o.product}</td>
+      <td>${o.id}</td><td>${o.email}</td><td>${o.pay}</td>
+      <td class="status ${o.status==="Done"?"done":"pending"}" onclick="toggleStatus(${i})">${o.status}</td>
+    </tr>`;
+  });
+}
+
+function toggleStatus(i){
+  let d=JSON.parse(localStorage.getItem("orders"));
+  d[i].status=d[i].status==="Pending"?"Done":"Pending";
+  localStorage.setItem("orders",JSON.stringify(d));
+  loadAdmin();
+}
+
+function exportCSV(){
+  let d=JSON.parse(localStorage.getItem("orders")||"[]");
+  let csv="Time,Code,Game,Product,ID,Email,Pay,Status\n";
+  d.forEach(o=>csv+=`${o.time},${o.code},${o.game},${o.product},${o.id},${o.email},${o.pay},${o.status}\n`);
+  let a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download="orders.csv";a.click();
+}
+
+function closePay(){payPanel.classList.remove('active');overlay.classList.remove('active');}
+overlay.onclick=closePay;
+
+// ADMIN ROUTE
+if(location.hash==="#admin"){
+  shop.style.display="none"; admin.style.display="block"; loadAdmin();
+}
+</script>
+
+</body>
+</html>
